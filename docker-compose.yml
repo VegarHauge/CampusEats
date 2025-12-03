@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  campuseats-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: campuseats-web
+    ports:
+      - "5268:5268"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:5268
+    volumes:
+      # Mount SQLite database directory to persist data
+      - ./data:/app/Infrastructure/Data
+    restart: unless-stopped
