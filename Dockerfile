@@ -26,6 +26,9 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 
+# Ensure wwwroot is copied from the build context (in case publish didn't include it)
+COPY --from=build /src/wwwroot ./wwwroot
+
 # Create directory for SQLite database
 RUN mkdir -p /app/Infrastructure/Data
 
